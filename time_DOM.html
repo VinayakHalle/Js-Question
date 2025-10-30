@@ -1,0 +1,21 @@
+console.log("====================Problem 20: Timed DOM Animation================")
+
+<div id="box" style="width:50px;height:50px;background:red;position:relative;"></div>
+<button id="btn">Move</button>
+
+<script>
+let moving = false;
+document.getElementById("btn").onclick = () => {
+  const box = document.getElementById("box");
+  if (moving) { box.style.left = "0px"; moving = false; return; }
+  let pos = 0;
+  moving = true;
+  const interval = setInterval(() => {
+    if (pos >= 100) { clearInterval(interval); moving = false; }
+    else {
+      pos += 2;
+      box.style.left = pos + "px";
+    }
+  }, 40); // ~2s total
+};
+</script>
